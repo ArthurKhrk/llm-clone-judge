@@ -26,8 +26,8 @@ import json
 import time
 # Path — удобная работа с путями к файлам (создать папку, прочитать/записать текст).
 from pathlib import Path
-# Подсказки типов: словарь, список, «значение или None».
-from typing import Dict, List, Optional
+# Подсказки типов: словарь, список.
+from typing import Dict, List
 
 # Фабрика коннекторов: по строке вроде "ollama:mistral:7b" создаёт клиента модели.
 from .connectors import make_client

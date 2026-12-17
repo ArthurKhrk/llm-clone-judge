@@ -24,7 +24,7 @@ from .connectors import LLMClient
 from .discriminator import parse_answer
 # Сборка текста запроса (промпта) P0–P3 для пары фрагментов.
 from .prompts import build_prompt
-# Лексическая схожесть (урок 2).
+# Лексическая схожесть пары фрагментов (similarity.py).
 from .similarity import lexical_similarity
 
 
@@ -121,7 +121,7 @@ class LLMJudge:
         # Шаг 1: лексическая схожесть (идёт в обоснование и в отчёт).
         sim = lexical_similarity(code1, code2, language, self.normalize_literals)
         # Шаг 2: текст запроса к модели для этой пары.
-        prompt = build_prompt(self.prompt_id, code1, code2, language)
+        prompt = build_prompt(self.prompt_id, code1, code2)
         # Пустые списки голосов и текстов, суммарное время 0.
         votes, texts, latency = [], [], 0.0
         # Сюда сложим разобранные ответы целиком (с рассуждением, оценкой, типом клона).

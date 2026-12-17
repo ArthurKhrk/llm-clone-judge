@@ -20,8 +20,6 @@ import csv
 import json
 # time — замер времени ответа модели.
 import time
-# defaultdict — словарь, который сам создаёт значение по умолчанию для нового ключа. (В этом файле не используется.)
-from collections import defaultdict
 # Path — работа с путями к файлам и папкам.
 from pathlib import Path
 # Подсказки типов: словарь, «что угодно, по чему можно пройти циклом», список, «значение или None», последовательность.
@@ -105,7 +103,7 @@ def query_all(client: LLMClient, pairs: Sequence[CodePair], prompt_id: str, temp
             # Если нет — спрашиваем модель.
             if rec is None:
                 # Собираем текст промпта для пары.
-                prompt = build_prompt(prompt_id, p.code1, p.code2, p.language)
+                prompt = build_prompt(prompt_id, p.code1, p.code2)
                 # Засекаем время.
                 t0 = time.perf_counter()
                 # Пробуем получить ответ.

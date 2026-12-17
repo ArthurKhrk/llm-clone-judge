@@ -35,8 +35,7 @@ C1, C2 = "<<CODE1>>", "<<CODE2>>"
 # скобках, затем то же для code2. Получается: "code1:\n{<<CODE1>>}\ncode2:\n{<<CODE2>>}".
 _CODE = "code1:\n{" + C1 + "}\ncode2:\n{" + C2 + "}"
 # Какой номер промпта в архиве авторов соответствует нашему имени (P1 у нас = prompt3 у них и т. д.).
-# Словарь только «для справки»: нигде в пакете не используется (в experiments/convert_authors.py
-# есть своя копия такого же словаря).
+# Этим словарём пользуется experiments/convert_authors.py, когда достаёт тексты промптов из архива авторов.
 AUTHOR_IDS = {"P0": 0, "P1": 3, "P2": 4, "P3": 7}
 
 
@@ -54,9 +53,8 @@ class PromptTemplate:
     exact: bool = True
 
     # Подставить два фрагмента кода в шаблон и получить готовый текст для модели.
-    # Параметр language принимается для единообразия, но внутри НЕ используется
-    # (промпты авторов не называют язык программирования).
-    def render(self, code1: str, code2: str, language: str = "java") -> str:
+    # Язык программирования не нужен: промпты авторов его не называют.
+    def render(self, code1: str, code2: str) -> str:
         # Режем шаблон по первой метке <<CODE1>>: pre — текст до неё, rest — всё после.
         pre, rest = self.template.split(C1, 1)
         # Режем остаток по метке <<CODE2>>: mid — текст между метками, post — текст после.
@@ -123,11 +121,11 @@ PROMPTS: Dict[str, PromptTemplate] = _load()
 
 
 # Удобная функция «дай готовый текст промпта по его имени и двум фрагментам кода».
-def build_prompt(pid: str, code1: str, code2: str, language: str = "java") -> str:
+def build_prompt(pid: str, code1: str, code2: str) -> str:
     # Пробуем найти шаблон (имя приводим к верхнему регистру: "p2" -> "P2") и подставить код.
     try:
         # Возвращаем готовый текст для отправки модели.
-        return PROMPTS[pid.upper()].render(code1, code2, language)
+        return PROMPTS[pid.upper()].render(code1, code2)
     # Если такого имени нет в словаре —
     except KeyError as e:
         # — выдаём понятную ошибку со списком доступных имён (from e сохраняет исходную причину).

@@ -9,9 +9,8 @@ from __future__ import annotations
 from collections import defaultdict
 # dataclass — короткое описание класса-«контейнера» с полями.
 from dataclasses import dataclass
-# Подсказки типов: словарь, перебираемое, список, «или None», последовательность, кортеж.
-# (Iterable здесь импортирован, но нигде не используется — это безвредный «лишний» импорт.)
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
+# Подсказки типов: словарь, список, «или None», последовательность, кортеж.
+from typing import Dict, List, Optional, Sequence, Tuple
 
 
 # @dataclass сам создаёт конструктор Scores(tp, fp, tn, fn, unknown).

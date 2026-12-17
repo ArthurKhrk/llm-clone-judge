@@ -49,8 +49,8 @@ SETS = {  # имя у авторов -> (имя в прототипе, язык)
     # CodeNet на Python.
     "Python-random": ("cn_random_python", "python"),
 }  # конец словаря SETS
-# Наши имена промптов -> номера промптов у авторов.
-AUTHOR_IDS = {"P0": 0, "P1": 3, "P2": 4, "P3": 7}
+# Наши имена промптов -> номера промптов у авторов (словарь хранится в одном месте — в prompts.py).
+from llm_clone_judge.prompts import AUTHOR_IDS  # noqa: E402
 # Метки, между которыми в запросе prompt0 стоит код: начало первого фрагмента, граница между фрагментами, текст после второго.
 HEAD, MID, TAIL0 = "code1:\n{", "}\ncode2:\n{", "}\nDo code 1 and code 2"
 

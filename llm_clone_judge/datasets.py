@@ -21,12 +21,12 @@ import json
 import random
 # defaultdict — словарь, сам создающий пустой список для нового ключа (удобно раскладывать по «ячейкам»).
 from collections import defaultdict
-# dataclass — короткое описание класса с полями; asdict — превращает такой объект в обычный словарь.
-from dataclasses import asdict, dataclass
+# dataclass — короткое описание класса с полями.
+from dataclasses import dataclass
 # Path — удобная работа с путями: расширение файла, имя без расширения, чтение текста.
 from pathlib import Path
-# Подсказки типов: «перебираемое», «список», «или None». На работу не влияют.
-from typing import Iterable, List, Optional
+# Подсказки типов: «список», «или None». На работу не влияют.
+from typing import List, Optional
 
 # Из соседнего файла similarity.py: подсчёт лексической схожести и определение её диапазона.
 from .similarity import lexical_similarity, similarity_bin
@@ -159,17 +159,6 @@ def load_pairs(path, dataset: str = "") -> List[CodePair]:
     return load_jsonl(p, dataset)
 
 
-# Сохранить пары в файл JSONL (по одной паре на строку).
-# В самом проекте эта функция сейчас нигде не вызывается — оставлена как вспомогательная.
-def save_jsonl(pairs: Iterable[CodePair], path) -> None:
-    # Открываем файл на запись ("w" — перезаписать) в UTF-8.
-    with open(path, "w", encoding="utf-8") as f:
-        # Для каждой пары —
-        for p in pairs:
-            # — превращаем её в словарь, затем в строку JSON (ensure_ascii=False — русские буквы как есть) и пишем с переводом строки.
-            f.write(json.dumps(asdict(p), ensure_ascii=False) + "\n")
-
-
 # Стратифицированная выборка: из каждой «ячейки» берём не больше per_cell пар. seed — «зерно» случайности.
 def stratified_sample(pairs: List[CodePair], per_cell: int, seed: int = 42) -> List[CodePair]:
     """Сокращённая выборка: не более per_cell пар на ячейку (диапазон схожести × метка).
@@ -194,31 +183,5 @@ def stratified_sample(pairs: List[CodePair], per_cell: int, seed: int = 42) -> L
         rng.shuffle(items)
         # Берём первые per_cell пар (если пар меньше — берутся все).
         out.extend(items[:per_cell])
-    # Возвращаем выборку.
-    return out
-
-
-# Пропорциональная выборка: из каждой ячейки берём одну и ту же долю fraction (например 0.1 = 10 %).
-# В самом проекте эта функция сейчас нигде не вызывается.
-def proportional_sample(pairs: List[CodePair], fraction: float, seed: int = 42) -> List[CodePair]:
-    """Пропорциональная выборка доли fraction из каждой ячейки (для CN-random/BCB-random)."""
-    # Словарь ячеек: ключ (диапазон, метка) -> список пар.
-    cells = defaultdict(list)
-    # Раскладываем все пары по ячейкам.
-    for p in pairs:
-        # Ключ — диапазон схожести и метка.
-        cells[(p.bin, p.label)].append(p)
-    # Генератор случайных чисел с фиксированным seed (повторяемый результат).
-    rng = random.Random(seed)
-    # Итоговая выборка.
-    out = []
-    # Обходим ячейки по порядку.
-    for key in sorted(cells):
-        # Копия списка ячейки.
-        items = cells[key][:]
-        # Перемешиваем.
-        rng.shuffle(items)
-        # Берём долю fraction от размера ячейки (с округлением), но не меньше одной пары.
-        out.extend(items[:max(1, round(len(items) * fraction))])
     # Возвращаем выборку.
     return out

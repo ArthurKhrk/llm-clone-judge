@@ -132,7 +132,7 @@ def test_prompt_p0_exact_and_contains_code():
     # Берём пример ex2, чтобы в промпте был узнаваемый код.
     a, b = load("ex2_type2", "java")
     # Собираем запрос P0.
-    p = build_prompt("P0", a, b, "java")
+    p = build_prompt("P0", a, b)
     # Флаг «шаблон точно как у авторов».
     assert PROMPTS["P0"].exact
     # Конец запроса — дословная фраза из статьи.

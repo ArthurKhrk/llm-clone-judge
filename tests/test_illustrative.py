@@ -133,7 +133,7 @@ def test_step4_routes():
 # ровно в формате авторов: «code1:\n{код}\ncode2:\n{код}».
 def test_step5_prompt_contains_both_fragments_in_authors_format():
     # Собираем запрос P2 для пары A–C.
-    p = build_prompt("P2", A, C, "python")
+    p = build_prompt("P2", A, C)
     # Начало запроса — дословная инструкция из статьи (Dou et al., prompt4).
     assert p.startswith("Please analyze the following two code snippets")
     # Код A и код C вставлены в фигурные скобки после меток code1 и code2.

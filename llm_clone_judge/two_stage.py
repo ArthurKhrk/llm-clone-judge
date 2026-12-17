@@ -11,18 +11,16 @@
 # Разрешает подсказки типов в старых версиях Python.
 from __future__ import annotations
 
-# Модуль времени. В этом файле не используется — остался от прежней версии.
-import time
 # dataclass — способ коротко описать «запись» с полями (как структура в C).
 from dataclasses import dataclass
-# Подсказки типов: Callable — функция, Dict — словарь, Optional[X] — «X или None».
-from typing import Callable, Dict, List, Optional, Sequence
+# Подсказки типов: Dict — словарь, Optional[X] — «X или None», Sequence — любая последовательность.
+from typing import Dict, Optional, Sequence
 
-# Судья на основе модели и результат его работы (урок 4).
+# Судья на основе модели и результат его работы (judge.py).
 from .judge import LLMJudge, Verdict
 # Подсчёт матрицы ошибок и метрик precision, recall, F1.
 from .metrics import confusion
-# Лексическая схожесть (урок 2).
+# Лексическая схожесть пары фрагментов (similarity.py).
 from .similarity import lexical_similarity
 
 
