@@ -5,4 +5,4 @@ __pycache__/
 out*.json
 p.json
 classroom_check_log.txt
-results/
+/results/
