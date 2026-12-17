@@ -1,0 +1,28 @@
+{
+  "pairs": [
+    {
+      "id": "A-B",
+      "language": "python",
+      "code1": "def total(xs):\n    s = 0\n    for x in xs:\n        s += x\n    return s\n",
+      "code2": "def summa(arr):\n    acc = 0\n    for v in arr:\n        acc += v\n    return acc\n",
+      "label": true,
+      "note": "тип 2: переименованы идентификаторы"
+    },
+    {
+      "id": "A-C",
+      "language": "python",
+      "code1": "def total(xs):\n    s = 0\n    for x in xs:\n        s += x\n    return s\n",
+      "code2": "def total(xs):\n    return sum(xs)\n",
+      "label": true,
+      "note": "тип 4: та же функция, другой код"
+    },
+    {
+      "id": "A-D",
+      "language": "python",
+      "code1": "def total(xs):\n    s = 0\n    for x in xs:\n        s += x\n    return s\n",
+      "code2": "def prod(xs):\n    p = 1\n    for x in xs:\n        p *= x\n    return p\n",
+      "label": false,
+      "note": "не клон: произведение вместо суммы"
+    }
+  ]
+}
