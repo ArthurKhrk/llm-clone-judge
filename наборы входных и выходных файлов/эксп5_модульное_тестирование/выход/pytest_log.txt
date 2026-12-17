@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/llm-clone-judge
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 44 items
+
+tests/test_judge.py::test_comments_removed_and_ids_normalized PASSED     [  2%]
+tests/test_judge.py::test_python_tokenizer_keeps_keywords PASSED         [  4%]
+tests/test_judge.py::test_levenshtein_basic PASSED                       [  6%]
+tests/test_judge.py::test_bins PASSED                                    [  9%]
+tests/test_judge.py::test_example_type2_is_identical_after_normalization PASSED [ 11%]
+tests/test_judge.py::test_example_type4_has_low_lexical_similarity PASSED [ 13%]
+tests/test_judge.py::test_example_codenet_is_ambiguous PASSED            [ 15%]
+tests/test_judge.py::test_prompt_p0_exact_and_contains_code PASSED       [ 18%]
+tests/test_judge.py::test_cot_prompts_put_code_after_instruction[P1] PASSED [ 20%]
+tests/test_judge.py::test_cot_prompts_put_code_after_instruction[P2] PASSED [ 22%]
+tests/test_judge.py::test_cot_prompts_put_code_after_instruction[P3] PASSED [ 25%]
+tests/test_judge.py::test_unknown_prompt PASSED                          [ 27%]
+tests/test_judge.py::test_discriminator[Yes-True] PASSED                 [ 29%]
+tests/test_judge.py::test_discriminator[No.-False] PASSED                [ 31%]
+tests/test_judge.py::test_discriminator[yes, they solve the same problem-True] PASSED [ 34%]
+tests/test_judge.py::test_discriminator[**Result: No**-False] PASSED     [ 36%]
+tests/test_judge.py::test_discriminator[Reasoning ...\nBoth sort arrays.\nResult: yes-True] PASSED [ 38%]
+tests/test_judge.py::test_discriminator[Answer: NO-False] PASSED         [ 40%]
+tests/test_judge.py::test_discriminator[-None] PASSED                    [ 43%]
+tests/test_judge.py::test_discriminator[Maybe-None] PASSED               [ 45%]
+tests/test_judge.py::test_discriminator[Yes.\n...\nResult: no-None] PASSED [ 47%]
+tests/test_judge.py::test_discriminator[I think they are probably similar but it depends-None] PASSED [ 50%]
+tests/test_judge.py::test_parse_answer_extracts_score_and_type PASSED    [ 52%]
+tests/test_judge.py::test_aggregate_majority_and_ties PASSED             [ 54%]
+tests/test_judge.py::test_judge_on_examples[ex1_codenet-java-java-answers0-True] PASSED [ 56%]
+tests/test_judge.py::test_judge_on_examples[ex2_type2-java-java-answers1-True] PASSED [ 59%]
+tests/test_judge.py::test_judge_on_examples[ex3_type4-py-python-answers2-True] PASSED [ 61%]
+tests/test_judge.py::test_judge_unrecognized_answer PASSED               [ 63%]
+tests/test_judge.py::test_route PASSED                                   [ 65%]
+tests/test_judge.py::test_two_stage_skips_llm_for_type2_and_calls_it_for_type4 PASSED [ 68%]
+tests/test_judge.py::test_simulate_offline_counts PASSED                 [ 70%]
+tests/test_judge.py::test_confusion_and_f1 PASSED                        [ 72%]
+tests/test_judge.py::test_consistency PASSED                             [ 75%]
+tests/test_judge.py::test_query_all_resumes_from_log PASSED              [ 77%]
+tests/test_judge.py::test_stratified_sample_limits_cells PASSED          [ 79%]
+tests/test_judge.py::test_live_ollama_type2 SKIPPED (нет локальной м...) [ 81%]
+tests/test_judge.py::test_batch_matches_reference[small] PASSED          [ 84%]
+tests/test_judge.py::test_batch_matches_reference[medium] PASSED         [ 86%]
+tests/test_judge.py::test_batch_csv_equals_json PASSED                   [ 88%]
+tests/test_judge.py::test_reference_check_detects_difference PASSED      [ 90%]
+tests/test_judge.py::test_batch_with_mock_llm_decides_ambiguous_pairs PASSED [ 93%]
+tests/test_judge.py::test_dominates_respects_goal_direction PASSED       [ 95%]
+tests/test_judge.py::test_pareto_and_choice_on_small_model PASSED        [ 97%]
+tests/test_judge.py::test_reference_decision_model_xml_equals_json_and_expected PASSED [100%]
+
+======================== 43 passed, 1 skipped in 0.66s =========================

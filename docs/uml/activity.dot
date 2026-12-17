@@ -1,0 +1,28 @@
+digraph A {
+  rankdir=TB; dpi=200; nodesep=0.3; ranksep=0.3;
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F4F6FA", color="#3A4A6B", width=3.6];
+  edge [color="#3A4A6B", arrowhead=vee, fontname="DejaVu Sans", fontsize=9];
+  labelloc=t; fontname="DejaVu Sans"; fontsize=14; label="Диаграмма деятельности экспериментального конвейера";
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor=black];
+  a1 [label="Загрузить наборы пар\n(CN-random, BCB-random, ...)"];
+  a2 [label="Вычислить лексическую схожесть\nи диапазон для каждой пары"];
+  a3 [label="Сформировать сокращённую\nстратифицированную выборку"];
+  a4 [label="Выбрать конфигурацию:\nмодель × набор × промпт × температура"];
+  a5 [label="Взять следующую пару и номер повтора"];
+  d1 [shape=diamond, label="Ответ есть\nв журнале?", width=1.8, fillcolor="#FFFFFF"];
+  a6 [label="Взять запись из журнала"];
+  a7 [label="Построить промпт Pk и вызвать LLM"];
+  a8 [label="Дискриминатор: ответ → yes / no / None"];
+  a9 [label="Дописать запись в журнал JSONL"];
+  m1 [shape=diamond, label="", width=0.3, height=0.3, fillcolor="#FFFFFF"];
+  d2 [shape=diamond, label="Ещё пары\nили повторы?", width=1.8, fillcolor="#FFFFFF"];
+  a10 [label="RQ1: P, R, F1 — всего и по диапазонам\nRQ2: cons@k, размах F1"];
+  d3 [shape=diamond, label="Ещё\nконфигурации?", width=1.8, fillcolor="#FFFFFF"];
+  a11 [label="Двухэтапная схема по журналу:\nперебор порогов low / high"];
+  a12 [label="Доля вызовов LLM, экономия времени,\nF1; сохранить таблицы CSV"];
+  stop [shape=doublecircle, label="", width=0.2, style=filled, fillcolor=black];
+  start -> a1 -> a2 -> a3 -> a4 -> a5 -> d1;
+  d1 -> a6 [label="да"]; d1 -> a7 [label="нет"]; a7 -> a8 -> a9 -> m1; a6 -> m1;
+  m1 -> d2; d2 -> a5 [label="да", constraint=false]; d2 -> a10 [label="нет"];
+  a10 -> d3; d3 -> a4 [label="да", constraint=false]; d3 -> a11 [label="нет"]; a11 -> a12 -> stop;
+}

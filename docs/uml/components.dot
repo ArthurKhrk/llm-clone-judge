@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB; newrank=true; nodesep=0.35; ranksep=0.45; dpi=200;
+  node [fontname="DejaVu Sans", fontsize=11, shape=component, style=filled, fillcolor="#F4F6FA", color="#3A4A6B"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#3A4A6B", arrowhead=vee, style=dashed];
+  labelloc=t; fontname="DejaVu Sans"; fontsize=14; label="Диаграмма компонентов прототипа «LLM-судья»";
+  subgraph cluster_ig { label="IntraGuard"; style="rounded"; color="#888888"; IG [label="Сервис проверки\nстуденческих работ"]; }
+  subgraph cluster_pkg { label="пакет llm_clone_judge"; style="rounded"; color="#3A4A6B";
+    CLI [label="CLI / программный API\n(cli.py, __init__.py)"];
+    TS [label="TwoStageDetector\n(two_stage.py)"];
+    J [label="LLMJudge\n(judge.py)"];
+    S [label="Similarity\n(similarity.py)"];
+    N [label="Normalizer\n(normalize.py)"];
+    P [label="Prompts P0–P3\n(prompts.py)"];
+    D [label="Discriminator\n(discriminator.py)"];
+    IC [label="«interface»\nLLMClient", shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
+    OC [label="OllamaClient"]; OAI [label="OpenAIClient"]; MC [label="MockClient"];
+    R [label="Runner RQ1 / RQ2\n(runner.py)"]; DS [label="Datasets\n(datasets.py)"]; M [label="Metrics\n(metrics.py)"];
+  }
+  LM [label="Ollama (localhost:11434)\nLlama 3.1 8B, Mistral 7B", shape=box3d, fillcolor="#EAF3EA"];
+  CM [label="OpenAI API\nGPT-4o-mini, o3-mini", shape=box3d, fillcolor="#EAF3EA"];
+  DB [label="JSONL / CSV\nнаборы пар, журнал ответов,\nтаблицы результатов", shape=cylinder, fillcolor="#FFF7E6"];
+  EXP [label="experiments/\nrun_experiments.py", shape=note, fillcolor="#FFFFFF"];
+  IG -> CLI [label="вызов API"]; CLI -> TS; CLI -> J; TS -> S; TS -> J; J -> S; S -> N; J -> P; J -> D; J -> IC;
+  OC -> IC [arrowhead=onormal, style=solid, label="реализует"]; OAI -> IC [arrowhead=onormal, style=solid]; MC -> IC [arrowhead=onormal, style=solid];
+  OC -> LM [label="HTTP /api/generate"]; OAI -> CM [label="HTTPS /chat/completions"];
+  EXP -> R; R -> DS; R -> IC; R -> D; R -> M; DS -> S; DS -> DB; R -> DB;
+  {rank=same; OC; OAI; MC}
+}

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<DecisionModel><Criteria>
+<Criterion name="f1_cn" type="absolute" goal="maximize"><MinValue>0</MinValue><MaxValue>1</MaxValue></Criterion>
+<Criterion name="f1_bcb" type="absolute" goal="maximize"><MinValue>0</MinValue><MaxValue>1</MaxValue></Criterion>
+<Criterion name="llm_share" type="absolute" goal="minimize"><MinValue>0</MinValue><MaxValue>1</MaxValue></Criterion>
+<Criterion name="cons5" type="absolute" goal="maximize"><MinValue>0</MinValue><MaxValue>1</MaxValue></Criterion>
+</Criteria><Alternatives>
+<Alternative id="1" name="Mistral_P0_all"><f1_cn>0.701</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.365</f1_bcb><cons5>0.953</cons5></Alternative>
+<Alternative id="2" name="Mistral_P0_2st"><f1_cn>0.759</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.581</f1_bcb><cons5>0.953</cons5></Alternative>
+<Alternative id="3" name="Mistral_P1_all"><f1_cn>0.934</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.656</f1_bcb><cons5>0.884</cons5></Alternative>
+<Alternative id="4" name="Mistral_P1_2st"><f1_cn>0.925</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.727</f1_bcb><cons5>0.884</cons5></Alternative>
+<Alternative id="5" name="Mistral_P2_all"><f1_cn>0.935</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.645</f1_bcb><cons5>0.953</cons5></Alternative>
+<Alternative id="6" name="Mistral_P2_2st"><f1_cn>0.921</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.675</f1_bcb><cons5>0.953</cons5></Alternative>
+<Alternative id="7" name="Mistral_P3_all"><f1_cn>0.873</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.364</f1_bcb><cons5>0.907</cons5></Alternative>
+<Alternative id="8" name="Mistral_P3_2st"><f1_cn>0.885</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.672</f1_bcb><cons5>0.907</cons5></Alternative>
+<Alternative id="9" name="Llama31_P0_all"><f1_cn>0.622</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.394</f1_bcb><cons5>0.651</cons5></Alternative>
+<Alternative id="10" name="Llama31_P0_2st"><f1_cn>0.735</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.609</f1_bcb><cons5>0.651</cons5></Alternative>
+<Alternative id="11" name="Llama31_P1_all"><f1_cn>0.899</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.673</f1_bcb><cons5>0.14</cons5></Alternative>
+<Alternative id="12" name="Llama31_P1_2st"><f1_cn>0.912</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.756</f1_bcb><cons5>0.14</cons5></Alternative>
+<Alternative id="13" name="Llama31_P2_all"><f1_cn>0.819</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.667</f1_bcb><cons5>0.651</cons5></Alternative>
+<Alternative id="14" name="Llama31_P2_2st"><f1_cn>0.826</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.679</f1_bcb><cons5>0.651</cons5></Alternative>
+<Alternative id="15" name="Llama31_P3_all"><f1_cn>0.836</f1_cn><llm_share>1.0</llm_share><f1_bcb>0.719</f1_bcb><cons5>0.233</cons5></Alternative>
+<Alternative id="16" name="Llama31_P3_2st"><f1_cn>0.887</f1_cn><llm_share>0.736</llm_share><f1_bcb>0.857</f1_bcb><cons5>0.233</cons5></Alternative>
+</Alternatives></DecisionModel>

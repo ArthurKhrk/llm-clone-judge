@@ -1,0 +1,256 @@
+{
+  "criteria": [
+    {
+      "name": "f1_cn",
+      "goal": "maximize"
+    },
+    {
+      "name": "f1_bcb",
+      "goal": "maximize"
+    },
+    {
+      "name": "llm_share",
+      "goal": "minimize"
+    },
+    {
+      "name": "cons5",
+      "goal": "maximize"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Mistral_P0_all",
+      "nodominated": false,
+      "scores": [
+        0.701,
+        0.365,
+        1.0,
+        0.953
+      ],
+      "linkedTo": [
+        "Mistral_P0_2st",
+        "Mistral_P2_all",
+        "Mistral_P2_2st"
+      ]
+    },
+    {
+      "name": "Mistral_P0_2st",
+      "nodominated": false,
+      "scores": [
+        0.759,
+        0.581,
+        0.736,
+        0.953
+      ],
+      "linkedTo": [
+        "Mistral_P2_2st"
+      ]
+    },
+    {
+      "name": "Mistral_P1_all",
+      "nodominated": true,
+      "scores": [
+        0.934,
+        0.656,
+        1.0,
+        0.884
+      ],
+      "linkedTo": []
+    },
+    {
+      "name": "Mistral_P1_2st",
+      "nodominated": true,
+      "scores": [
+        0.925,
+        0.727,
+        0.736,
+        0.884
+      ],
+      "linkedTo": []
+    },
+    {
+      "name": "Mistral_P2_all",
+      "nodominated": true,
+      "scores": [
+        0.935,
+        0.645,
+        1.0,
+        0.953
+      ],
+      "linkedTo": []
+    },
+    {
+      "name": "Mistral_P2_2st",
+      "nodominated": true,
+      "scores": [
+        0.921,
+        0.675,
+        0.736,
+        0.953
+      ],
+      "linkedTo": []
+    },
+    {
+      "name": "Mistral_P3_all",
+      "nodominated": false,
+      "scores": [
+        0.873,
+        0.364,
+        1.0,
+        0.907
+      ],
+      "linkedTo": [
+        "Mistral_P2_all",
+        "Mistral_P2_2st",
+        "Mistral_P3_2st"
+      ]
+    },
+    {
+      "name": "Mistral_P3_2st",
+      "nodominated": false,
+      "scores": [
+        0.885,
+        0.672,
+        0.736,
+        0.907
+      ],
+      "linkedTo": [
+        "Mistral_P2_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P0_all",
+      "nodominated": false,
+      "scores": [
+        0.622,
+        0.394,
+        1.0,
+        0.651
+      ],
+      "linkedTo": [
+        "Mistral_P0_2st",
+        "Mistral_P1_all",
+        "Mistral_P1_2st",
+        "Mistral_P2_all",
+        "Mistral_P2_2st",
+        "Mistral_P3_2st",
+        "Llama31_P0_2st",
+        "Llama31_P2_all",
+        "Llama31_P2_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P0_2st",
+      "nodominated": false,
+      "scores": [
+        0.735,
+        0.609,
+        0.736,
+        0.651
+      ],
+      "linkedTo": [
+        "Mistral_P1_2st",
+        "Mistral_P2_2st",
+        "Mistral_P3_2st",
+        "Llama31_P2_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P1_all",
+      "nodominated": false,
+      "scores": [
+        0.899,
+        0.673,
+        1.0,
+        0.14
+      ],
+      "linkedTo": [
+        "Mistral_P1_2st",
+        "Mistral_P2_2st",
+        "Llama31_P1_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P1_2st",
+      "nodominated": true,
+      "scores": [
+        0.912,
+        0.756,
+        0.736,
+        0.14
+      ],
+      "linkedTo": []
+    },
+    {
+      "name": "Llama31_P2_all",
+      "nodominated": false,
+      "scores": [
+        0.819,
+        0.667,
+        1.0,
+        0.651
+      ],
+      "linkedTo": [
+        "Mistral_P1_2st",
+        "Mistral_P2_2st",
+        "Mistral_P3_2st",
+        "Llama31_P2_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P2_2st",
+      "nodominated": false,
+      "scores": [
+        0.826,
+        0.679,
+        0.736,
+        0.651
+      ],
+      "linkedTo": [
+        "Mistral_P1_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P3_all",
+      "nodominated": false,
+      "scores": [
+        0.836,
+        0.719,
+        1.0,
+        0.233
+      ],
+      "linkedTo": [
+        "Mistral_P1_2st",
+        "Llama31_P3_2st"
+      ]
+    },
+    {
+      "name": "Llama31_P3_2st",
+      "nodominated": true,
+      "scores": [
+        0.887,
+        0.857,
+        0.736,
+        0.233
+      ],
+      "linkedTo": []
+    }
+  ],
+  "pareto": [
+    "Mistral_P1_all",
+    "Mistral_P1_2st",
+    "Mistral_P2_all",
+    "Mistral_P2_2st",
+    "Llama31_P1_2st",
+    "Llama31_P3_2st"
+  ],
+  "constraints": {
+    "cons5": 0.9
+  },
+  "order": [
+    "llm_share",
+    "f1_cn",
+    "f1_bcb"
+  ],
+  "choice": "Mistral_P2_2st"
+}

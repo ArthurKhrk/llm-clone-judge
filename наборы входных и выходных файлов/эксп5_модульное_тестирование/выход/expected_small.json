@@ -1,0 +1,64 @@
+{
+  "settings": {
+    "model": "none",
+    "prompt": "P2",
+    "temperature": 0.0,
+    "repeats": 1,
+    "low": 0.0,
+    "high": 0.6
+  },
+  "summary": {
+    "pairs": 3,
+    "decided_by_detector": 1,
+    "sent_to_llm": 2,
+    "clones": 1,
+    "not_clones": 0,
+    "undecided": 2,
+    "seconds": 0.005,
+    "metrics_on_decided": {
+      "tp": 1,
+      "fp": 0,
+      "tn": 0,
+      "fn": 0,
+      "unknown": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "pairs": [
+    {
+      "id": "ex1_codenet",
+      "language": "java",
+      "label": true,
+      "similarity": 0.524138,
+      "bin": "[0.4,0.6)",
+      "route": "llm",
+      "verdict": null,
+      "votes": [],
+      "rationale": ""
+    },
+    {
+      "id": "ex2_type2",
+      "language": "java",
+      "label": true,
+      "similarity": 1.0,
+      "bin": "[1.0]",
+      "route": "lexical-clone",
+      "verdict": true,
+      "votes": [],
+      "rationale": ""
+    },
+    {
+      "id": "ex3_type4",
+      "language": "python",
+      "label": true,
+      "similarity": 0.410714,
+      "bin": "[0.4,0.6)",
+      "route": "llm",
+      "verdict": null,
+      "votes": [],
+      "rationale": ""
+    }
+  ]
+}

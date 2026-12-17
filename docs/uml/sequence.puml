@@ -1,0 +1,32 @@
+@startuml sequence
+title Обработка пары фрагментов LLM-судьёй
+actor Пользователь as U
+participant "CLI / API" as C
+participant TwoStageDetector as T
+participant Similarity as S
+participant LLMJudge as J
+participant Prompts as P
+participant LLMClient as L
+participant Discriminator as D
+U -> C : judge(code1, code2, lang)
+C -> T : detect(code1, code2, lang)
+T -> S : lexical_similarity()
+S --> T : sim
+alt sim >= high или sim < low
+  T --> C : Verdict(source = lexical)
+else неоднозначная пара
+  T -> J : judge(code1, code2, lang)
+  J -> P : build_prompt(Pk, code1, code2)
+  P --> J : prompt
+  loop n повторов
+    J -> L : generate(prompt, T)
+    L --> J : текст ответа
+    J -> D : parse_answer(текст)
+    D --> J : yes / no / None
+  end
+  J -> J : aggregate(голоса)
+  J --> T : Verdict(source = llm)
+  T --> C : Verdict
+end
+C --> U : вердикт, схожесть, обоснование
+@enduml

@@ -1,0 +1,25 @@
+{
+  "pairs": [
+    {
+      "id": "ex1_codenet",
+      "language": "java",
+      "label": true,
+      "code1": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        long sum = 0;\n        for (int i = 0; i < n; i++) {\n            int a = sc.nextInt();\n            if (a % 2 == 0) {\n                sum += a;\n            }\n        }\n        System.out.println(sum);\n    }\n}\n",
+      "code2": "import java.io.*;\nimport java.util.*;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));\n        int count = Integer.parseInt(br.readLine().trim());\n        StringTokenizer st = new StringTokenizer(br.readLine());\n        long total = 0L;\n        while (count-- > 0) {\n            long v = Long.parseLong(st.nextToken());\n            total += (v & 1) == 0 ? v : 0;\n        }\n        PrintWriter out = new PrintWriter(System.out);\n        out.println(total);\n        out.flush();\n    }\n}\n"
+    },
+    {
+      "id": "ex2_type2",
+      "language": "java",
+      "label": true,
+      "code1": "public static void bubbleSort(int[] arr) {\n    int n = arr.length;\n    for (int i = 0; i < n - 1; i++) {\n        for (int j = 0; j < n - i - 1; j++) {\n            if (arr[j] > arr[j + 1]) {\n                int tmp = arr[j];\n                arr[j] = arr[j + 1];\n                arr[j + 1] = tmp;\n            }\n        }\n    }\n}\n",
+      "code2": "// сортировка пузырьком (переименованы идентификаторы)\npublic static void sortValues(int[] data) {\n    int size = data.length;\n    for (int p = 0; p < size - 1; p++) {\n        for (int q = 0; q < size - p - 1; q++) {\n            if (data[q] > data[q + 1]) {\n                int swap = data[q];\n                data[q] = data[q + 1];\n                data[q + 1] = swap;\n            }\n        }\n    }\n}\n"
+    },
+    {
+      "id": "ex3_type4",
+      "language": "python",
+      "label": true,
+      "code1": "def max_subarray(nums):\n    \"\"\"Kadane: O(n).\"\"\"\n    best = cur = nums[0]\n    for x in nums[1:]:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\n",
+      "code2": "def largest_segment_sum(values):\n    # полный перебор отрезков: O(n^2)\n    result = None\n    for start in range(len(values)):\n        acc = 0\n        for end in range(start, len(values)):\n            acc += values[end]\n            if result is None or acc > result:\n                result = acc\n    return result\n"
+    }
+  ]
+}

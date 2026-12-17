@@ -1,0 +1,167 @@
+{
+  "description": "Выбор конфигурации LLM-судьи: 2 модели x 4 промпта x {LLM для всех пар (all), двухэтапная 0/0.6 (2st)}",
+  "criteria": [
+    {
+      "name": "f1_cn",
+      "goal": "maximize"
+    },
+    {
+      "name": "f1_bcb",
+      "goal": "maximize"
+    },
+    {
+      "name": "llm_share",
+      "goal": "minimize"
+    },
+    {
+      "name": "cons5",
+      "goal": "maximize"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Mistral_P0_all",
+      "scores": {
+        "f1_cn": 0.701,
+        "llm_share": 1.0,
+        "f1_bcb": 0.365,
+        "cons5": 0.953
+      }
+    },
+    {
+      "name": "Mistral_P0_2st",
+      "scores": {
+        "f1_cn": 0.759,
+        "llm_share": 0.736,
+        "f1_bcb": 0.581,
+        "cons5": 0.953
+      }
+    },
+    {
+      "name": "Mistral_P1_all",
+      "scores": {
+        "f1_cn": 0.934,
+        "llm_share": 1.0,
+        "f1_bcb": 0.656,
+        "cons5": 0.884
+      }
+    },
+    {
+      "name": "Mistral_P1_2st",
+      "scores": {
+        "f1_cn": 0.925,
+        "llm_share": 0.736,
+        "f1_bcb": 0.727,
+        "cons5": 0.884
+      }
+    },
+    {
+      "name": "Mistral_P2_all",
+      "scores": {
+        "f1_cn": 0.935,
+        "llm_share": 1.0,
+        "f1_bcb": 0.645,
+        "cons5": 0.953
+      }
+    },
+    {
+      "name": "Mistral_P2_2st",
+      "scores": {
+        "f1_cn": 0.921,
+        "llm_share": 0.736,
+        "f1_bcb": 0.675,
+        "cons5": 0.953
+      }
+    },
+    {
+      "name": "Mistral_P3_all",
+      "scores": {
+        "f1_cn": 0.873,
+        "llm_share": 1.0,
+        "f1_bcb": 0.364,
+        "cons5": 0.907
+      }
+    },
+    {
+      "name": "Mistral_P3_2st",
+      "scores": {
+        "f1_cn": 0.885,
+        "llm_share": 0.736,
+        "f1_bcb": 0.672,
+        "cons5": 0.907
+      }
+    },
+    {
+      "name": "Llama31_P0_all",
+      "scores": {
+        "f1_cn": 0.622,
+        "llm_share": 1.0,
+        "f1_bcb": 0.394,
+        "cons5": 0.651
+      }
+    },
+    {
+      "name": "Llama31_P0_2st",
+      "scores": {
+        "f1_cn": 0.735,
+        "llm_share": 0.736,
+        "f1_bcb": 0.609,
+        "cons5": 0.651
+      }
+    },
+    {
+      "name": "Llama31_P1_all",
+      "scores": {
+        "f1_cn": 0.899,
+        "llm_share": 1.0,
+        "f1_bcb": 0.673,
+        "cons5": 0.14
+      }
+    },
+    {
+      "name": "Llama31_P1_2st",
+      "scores": {
+        "f1_cn": 0.912,
+        "llm_share": 0.736,
+        "f1_bcb": 0.756,
+        "cons5": 0.14
+      }
+    },
+    {
+      "name": "Llama31_P2_all",
+      "scores": {
+        "f1_cn": 0.819,
+        "llm_share": 1.0,
+        "f1_bcb": 0.667,
+        "cons5": 0.651
+      }
+    },
+    {
+      "name": "Llama31_P2_2st",
+      "scores": {
+        "f1_cn": 0.826,
+        "llm_share": 0.736,
+        "f1_bcb": 0.679,
+        "cons5": 0.651
+      }
+    },
+    {
+      "name": "Llama31_P3_all",
+      "scores": {
+        "f1_cn": 0.836,
+        "llm_share": 1.0,
+        "f1_bcb": 0.719,
+        "cons5": 0.233
+      }
+    },
+    {
+      "name": "Llama31_P3_2st",
+      "scores": {
+        "f1_cn": 0.887,
+        "llm_share": 0.736,
+        "f1_bcb": 0.857,
+        "cons5": 0.233
+      }
+    }
+  ]
+}

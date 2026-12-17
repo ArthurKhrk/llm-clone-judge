@@ -1,0 +1,80 @@
+﻿id;language;label;code1;code2
+ex1_codenet;java;True;"import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        long sum = 0;
+        for (int i = 0; i < n; i++) {
+            int a = sc.nextInt();
+            if (a % 2 == 0) {
+                sum += a;
+            }
+        }
+        System.out.println(sum);
+    }
+}
+";"import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int count = Integer.parseInt(br.readLine().trim());
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        long total = 0L;
+        while (count-- > 0) {
+            long v = Long.parseLong(st.nextToken());
+            total += (v & 1) == 0 ? v : 0;
+        }
+        PrintWriter out = new PrintWriter(System.out);
+        out.println(total);
+        out.flush();
+    }
+}
+"
+ex2_type2;java;True;"public static void bubbleSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int tmp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = tmp;
+            }
+        }
+    }
+}
+";"// сортировка пузырьком (переименованы идентификаторы)
+public static void sortValues(int[] data) {
+    int size = data.length;
+    for (int p = 0; p < size - 1; p++) {
+        for (int q = 0; q < size - p - 1; q++) {
+            if (data[q] > data[q + 1]) {
+                int swap = data[q];
+                data[q] = data[q + 1];
+                data[q + 1] = swap;
+            }
+        }
+    }
+}
+"
+ex3_type4;python;True;"def max_subarray(nums):
+    """"""Kadane: O(n).""""""
+    best = cur = nums[0]
+    for x in nums[1:]:
+        cur = max(x, cur + x)
+        best = max(best, cur)
+    return best
+";"def largest_segment_sum(values):
+    # полный перебор отрезков: O(n^2)
+    result = None
+    for start in range(len(values)):
+        acc = 0
+        for end in range(start, len(values)):
+            acc += values[end]
+            if result is None or acc > result:
+                result = acc
+    return result
+"

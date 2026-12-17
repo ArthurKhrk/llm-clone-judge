@@ -1,0 +1,25 @@
+﻿model;prompt;example;verdict;votes;sim;seconds;rationale
+mistral:7b;P0;ex1_codenet;клон;[True, True, True];0,524;114,7;"Лексическая схожесть 0.52; голоса модели: да, да, да."
+mistral:7b;P0;ex2_type2;клон;[True, True, True];1,0;2,5;"Лексическая схожесть 1.00; голоса модели: да, да, да."
+mistral:7b;P0;ex3_type4;не клон;[False, False, False];0,411;10,0;"Лексическая схожесть 0.41; голоса модели: нет, нет, нет."
+mistral:7b;P1;ex1_codenet;клон;[True, True, True];0,524;0,5;"Лексическая схожесть 0.52; голоса модели: да, да, да."
+mistral:7b;P1;ex2_type2;клон;[True, True, True];1,0;0,5;"Лексическая схожесть 1.00; голоса модели: да, да, да."
+mistral:7b;P1;ex3_type4;не клон;[False, False, False];0,411;5,9;"Лексическая схожесть 0.41; голоса модели: нет, нет, нет."
+mistral:7b;P2;ex1_codenet;клон;[True, True, True];0,524;24,0;The code clones represent a Type 3 code clone, which is a fragment of code that is similar to another but not identical due to differences in syntax, variable names, or formatting. Both code snippets are designed to read an integer number 'n' as input, then read 'n' number of integers, and calculate
+mistral:7b;P2;ex2_type2;клон;[True, True, True];1,0;21,1;The code clones represent Identical clones, which are identical copies of the same source code. This is due to the fact that both code snippets implement the same algorithm, bubble sort, with the same structure, variable names, and logic. The only difference is the renaming of the variable identifie
+mistral:7b;P2;ex3_type4;клон;[True, True, True];0,411;11,0;"Лексическая схожесть 0.41; голоса модели: да, да, да."
+mistral:7b;P3;ex1_codenet;клон;[True, True, False];0,524;0,5;"Лексическая схожесть 0.52; голоса модели: да, да, нет."
+mistral:7b;P3;ex2_type2;не клон;[False, False, False];1,0;0,5;"Лексическая схожесть 1.00; голоса модели: нет, нет, нет."
+mistral:7b;P3;ex3_type4;не клон;[False, False, False];0,411;8,4;"Лексическая схожесть 0.41; голоса модели: нет, нет, нет."
+llama3.1:8b;P0;ex1_codenet;не клон;[True, False, False];0,524;4,8;"Лексическая схожесть 0.52; голоса модели: да, нет, нет."
+llama3.1:8b;P0;ex2_type2;клон;[True, True, True];1,0;0,4;"Лексическая схожесть 1.00; голоса модели: да, да, да."
+llama3.1:8b;P0;ex3_type4;не клон;[False, False, False];0,411;0,3;"Лексическая схожесть 0.41; голоса модели: нет, нет, нет."
+llama3.1:8b;P1;ex1_codenet;клон;[None, True, None];0,524;28,5;Here is the detailed reasoning process for detecting code clones: 1. Identify the purpose of the code: Both code snippets appear to be solving the same problem: calculating the sum of even numbers in a list of integers input by the user. 2. Compare the structure of the code: Both code snippets have 
+llama3.1:8b;P1;ex2_type2;клон;[True, None, None];1,0;30,9;Here is the detailed reasoning process for detecting code clones: 1. Identify the purpose of the code: Both code snippets appear to implement the Bubble Sort algorithm, a simple sorting algorithm that repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wr
+llama3.1:8b;P1;ex3_type4;не определено;[None, None, None];0,411;29,2;To determine if the code snippets are clones, I'll apply the following steps: 1. Tokenization: Break down each code snippet into individual tokens, such as keywords, identifiers, literals, and symbols. 2. Normalization: Remove any unnecessary tokens, such as whitespace, comments, and docstrings. 3. 
+llama3.1:8b;P2;ex1_codenet;клон;[True, True, True];0,524;0,5;"Лексическая схожесть 0.52; голоса модели: да, да, да."
+llama3.1:8b;P2;ex2_type2;клон;[True, True, True];1,0;0,4;"Лексическая схожесть 1.00; голоса модели: да, да, да."
+llama3.1:8b;P2;ex3_type4;клон;[True, True, True];0,411;0,3;"Лексическая схожесть 0.41; голоса модели: да, да, да."
+llama3.1:8b;P3;ex1_codenet;клон;[None, True, True];0,524;14,0;"After analyzing the two code snippets, I found that the following lines of code are more similar: int a = sc.nextInt(); (code1) and long v = Long.parseLong(st.nextToken()); (code2) if (a % 2 == 0) (code1) and (v & 1) == 0 (code2) sum += a; (code1) and total += v; (code2) System.out.println(sum); (co"
+llama3.1:8b;P3;ex2_type2;клон;[True, True, True];1,0;31,0;"After analyzing the two code snippets, I found that the following lines of code are more similar: int n = arr.length; (code1) vs int size = data.length; (code2) for (int i = 0; i < n - 1; i++) { (code1) vs for (int p = 0; p < size - 1; p++) { (code2) for (int j = 0; j < n - i - 1; j++) { (code1) vs "
+llama3.1:8b;P3;ex3_type4;клон;[True, True, None];0,411;313,8;After analyzing the two code snippets, I found that the following lines of code are more similar: for x in nums[1:]: in code1 and for end in range(start, len(values)): in code2 are similar. cur = max(x, cur + x) in code1 and acc += values[end] in code2 are similar. best = max(best, cur) in code1 and

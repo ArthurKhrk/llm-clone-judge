@@ -1,0 +1,43 @@
+@startuml components
+title Диаграмма компонентов прототипа «LLM-судья»
+package "IntraGuard" { [Сервис проверки работ] as IG }
+package "llm_clone_judge" {
+  [CLI / API] as CLI
+  [LLMJudge] as J
+  [TwoStageDetector] as TS
+  [Normalizer] as N
+  [Similarity (Левенштейн)] as S
+  [Prompts P0–P3] as P
+  [Discriminator] as D
+  interface LLMClient as IC
+  [OllamaClient] as OC
+  [OpenAIClient] as OAI
+  [MockClient] as MC
+  [Datasets] as DS
+  [Runner (RQ1/RQ2)] as R
+  [Metrics] as M
+}
+node "Ollama (localhost)" { [Llama 3.1 8B / Mistral 7B] as LM }
+cloud "OpenAI API" { [GPT-4o-mini / o3-mini] as CM }
+database "JSONL: наборы и журнал ответов" as DB
+IG --> CLI
+CLI --> TS
+TS --> S
+TS --> J
+J --> S
+S --> N
+J --> P
+J --> IC
+J --> D
+OC -up- IC
+OAI -up- IC
+MC -up- IC
+OC --> LM
+OAI --> CM
+R --> DS
+R --> IC
+R --> D
+R --> M
+DS --> DB
+R --> DB
+@enduml
