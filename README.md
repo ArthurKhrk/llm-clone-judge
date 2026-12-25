@@ -1,4 +1,4 @@
-# llm-clone-judge — судья на основе языковой модели для поиска клонов в коде
+# llm-clone-judge — судья на основе языковой модели для поиска клонов и списывания в коде
 
 Практическое задание 1.6 по дисциплине «Методы принятия решений»: «Исследование и прототипирование
 алгоритмов выявления клонов и заимствований в программном коде с использованием LLM-судей на основе
@@ -7,8 +7,15 @@
 
 Программа получает пару фрагментов кода (Java, C, C++, Python) и выдаёт вердикт «клон / не клон»,
 лексическую схожесть и обоснование. Очевидные пары решает лексическая схожесть по Левенштейну,
-остальные — языковая модель голосованием по нескольким ответам. Отдельная команда выбирает
-конфигурацию судьи по нескольким критериям (множество Парето).
+остальные — языковая модель. Отдельная команда выбирает конфигурацию судьи по нескольким
+критериям (множество Парето).
+
+Эксперименты проведены на наборе ConPlag (Slobodkin, Sadovnikov, 2023; Zenodo 7332790) — реальные
+пары решений олимпиадных задач на Java со списыванием и без. Главный результат: шаблоны запросов
+статьи, рассчитанные на клоны, заставляют модели называть списанными почти все пары; детектор по
+одной схожести превосходит только короткий шаблон P0 у Mistral 7B (F1 0,765 против 0,675).
+Рекомендуемая конфигурация: Mistral 7B, шаблон P0, T = 0, один вызов на пару, двухэтапная схема
+с порогами 0,3 и 0,7.
 
 Зависимости: только стандартная библиотека Python 3.8+; pytest — для тестов (есть в папке `wheels`
 для установки без интернета); Ollama — только для живых вызовов модели.
@@ -31,11 +38,11 @@ pip install -r requirements.txt
 ```bat
 python -m pytest -q tests
 ```
-Ожидается `63 passed, 1 skipped` (пропущенный тест обращается к живой модели и включается
+Ожидается `66 passed, 1 skipped` (пропущенный тест обращается к живой модели и включается
 переменной окружения `OLLAMA_MODEL`).
 
-Все проверки сразу — тесты, эталонные входы и выходы, выбор конфигурации и пересчёт экспериментов
-по сохранённым ответам моделей (видеокарта и интернет не нужны):
+Все проверки сразу — тесты, эталонные входы и выходы, сверка со статьёй, лексический анализ
+ConPlag, выбор конфигурации и пересчёт экспериментов по сохранённым ответам моделей (видеокарта и интернет не нужны):
 
 ```bat
 python classroom_check.py
@@ -66,42 +73,53 @@ python -m llm_clone_judge batch data/reference/input_medium.json --out out.json 
 ```
 Каждая команда заканчивается строкой `ПРОВЕРКА ПРОЙДЕНА`.
 
-## 5. Выбор конфигурации судьи (множество Парето)
+## 5. Данные ConPlag и выбор конфигурации судьи
 
-16 конфигураций (2 модели × 4 шаблона запроса × {модель для всех пар, двухэтапная схема 0/0,6})
-и 4 критерия (F-мера на CN-random и BCB-random — больше лучше, доля пар для модели — меньше лучше,
-согласованность C₅ — больше лучше) записаны в `data/decision/` в формате XML DecisionModel и JSON:
+Выборка из ConPlag (160 пар: по 80 списанных и независимых, в двух версиях — сырой и без шаблонного
+кода; 32 пары для опыта с согласованностью) лежит в `data/conplag_*.jsonl`. Её и таблицу схожести
+всех 911 пар воспроизводит скрипт (архив `conplag.zip` — в папке наборов, эксперимент 2):
 
 ```bat
-python -m llm_clone_judge pareto data/decision/judge_configs.xml --out p.json --constraint "cons5>=0.9" --order llm_share,f1_cn,f1_bcb --check data/decision/expected_pareto.json
+python experiments/make_conplag_sample.py <папка, куда распакован conplag.zip>
+python experiments/conplag_lexical.py --out results/lexical_conplag
 ```
-Результат: 6 недоминируемых конфигураций из 16, выбор `Mistral_P2_2st`.
+
+Модель выбора — 252 конфигурации (2 модели × 6 шаблонов × 21 вариант порогов) и 3 критерия
+(F-мера на сырой версии и без шаблонов — больше лучше, доля пар для модели — меньше лучше) —
+записана в `data/decision/` в формате XML DecisionModel и JSON:
+
+```bat
+python -m llm_clone_judge pareto data/decision/judge_configs.xml --out p.json --constraint "f1_raw>=0.765" --constraint "f1_clean>=0.798" --order llm_share,f1_raw,f1_clean --check data/decision/expected_pareto.json
+```
+Результат: 9 недоминируемых конфигураций из 252, выбор `Mistral_P0_2st_0.3_0.7`.
 
 ## 6. Живая модель (необязательно)
 
 ```bat
 ollama pull mistral:7b
-python -m llm_clone_judge judge data/illustrative/A.py data/illustrative/C.py --model ollama:mistral:7b --prompt P2 --repeats 3 --two-stage --low 0 --high 0.6
+python -m llm_clone_judge judge data/illustrative/A.py data/illustrative/C.py --model ollama:mistral:7b --prompt P0 --temperature 0 --repeats 1 --two-stage --low 0.3 --high 0.7
 ```
 На компьютере без видеокарты модель на 7 млрд параметров отвечает десятки секунд.
-Полные прогоны (7768 вызовов) выполнены на Kaggle ноутбуком `kaggle_llm_clone_judge.ipynb`;
+Полные прогоны (6400 вызовов) выполнены на Kaggle ноутбуком `kaggle_llm_clone_judge.ipynb`;
 их журналы лежат в папке `наборы входных и выходных файлов`.
 
 ## Структура
 
 ```
 llm_clone_judge/   пакет: normalize (лексемы), similarity (расстояние Левенштейна),
-                   prompts (шаблоны P0–P3 авторов), connectors (Ollama, OpenAI-совместимый, заглушка),
+                   prompts (шаблоны P0–P3 авторов и собственные P4–P5), connectors (Ollama, OpenAI-совместимый, заглушка),
                    discriminator (ответ -> голос), judge (голосование), two_stage (двухэтапная схема),
                    metrics, datasets (CSV/JSON/JSONL), runner, batch, pareto, cli
-tests/             63 теста; test_illustrative.py — иллюстративный пример по шагам
+tests/             66 тестов; test_illustrative.py — иллюстративный пример по шагам
 data/illustrative/ иллюстративный пример;  data/reference/ — эталонные входы и выходы
-data/decision/     модель выбора конфигурации;  data/examples/ — три пары из задания
-experiments/       скрипты экспериментов 1–4
-наборы входных и выходных файлов/   вход и выход экспериментов 1–6 (журналы ответов моделей)
+data/conplag_*    выборка из ConPlag;  data/decision/ — модель выбора;  data/examples/ — три пары из задания
+experiments/       скрипты экспериментов 1–5 и 7
+наборы входных и выходных файлов/   вход и выход экспериментов 1–7 (журналы ответов моделей)
 docs/uml/          UML-диаграммы
 wheels/            pytest для установки без интернета
 ```
 
 Источник метода: Zhu W., Yoshida N., Choi E., Matsubara Y., Takada H. An Empirical Study of LLM-Based
 Code Clone Detection. arXiv:2511.01176, 2025. Данные авторов: Zenodo, запись 15019503.
+Набор ConPlag: Slobodkin E., Sadovnikov A. Towards a Dataset of Programming Contest Plagiarism in Java.
+arXiv:2303.10763, 2023; Zenodo, запись 7332790.

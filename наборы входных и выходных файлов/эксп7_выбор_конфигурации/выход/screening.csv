@@ -1,0 +1,13 @@
+﻿model;prompt;f1_raw;f1_clean;cons5_T0.3;cons5_T0;лучше_детектора_по_схожести
+ollama:mistral:7b;P0;0.765;0.798;0.875;1.0;да
+ollama:mistral:7b;P1;0.679;0.7;0.812;1.0;нет
+ollama:mistral:7b;P2;0.664;0.667;1.0;1.0;нет
+ollama:mistral:7b;P3;0.695;0.7;0.625;1.0;нет
+ollama:mistral:7b;P4;0.0;0.0;;;нет
+ollama:mistral:7b;P5;0.095;0.18;;;нет
+ollama:llama3.1:8b;P0;0.396;0.227;0.5;1.0;нет
+ollama:llama3.1:8b;P1;0.632;0.67;0.656;0.938;нет
+ollama:llama3.1:8b;P2;0.661;0.661;0.969;1.0;нет
+ollama:llama3.1:8b;P3;0.41;0.496;0.281;0.938;нет
+ollama:llama3.1:8b;P4;0.606;0.643;;;нет
+ollama:llama3.1:8b;P5;0.681;0.616;;;нет

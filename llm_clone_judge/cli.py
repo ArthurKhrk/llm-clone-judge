@@ -63,7 +63,7 @@ def main(argv=None) -> int:
     # Какую модель спрашивать; по умолчанию — Mistral 7B через Ollama.
     j.add_argument("--model", default="ollama:mistral:7b", help="ollama:<модель> | openai:<модель> | mock")
     # Вариант промпта (текста запроса): только P0, P1, P2 или P3; по умолчанию P2.
-    j.add_argument("--prompt", default="P2", choices=["P0", "P1", "P2", "P3"])
+    j.add_argument("--prompt", default="P2", choices=["P0", "P1", "P2", "P3", "P4", "P5"])
     # Температура («случайность» ответов модели), дробное число; по умолчанию 0.3.
     j.add_argument("--temperature", type=float, default=0.3)
     # Сколько раз спросить модель (итог — по большинству голосов); по умолчанию 1.
@@ -82,7 +82,7 @@ def main(argv=None) -> int:
     # Модель; по умолчанию "none" — работает только счётчик схожести, без модели.
     b.add_argument("--model", default="none", help="none (только детектор) | ollama:<модель> | openai:<модель> | mock")
     # Вариант промпта, как в judge.
-    b.add_argument("--prompt", default="P2", choices=["P0", "P1", "P2", "P3"])
+    b.add_argument("--prompt", default="P2", choices=["P0", "P1", "P2", "P3", "P4", "P5"])
     # Температура; здесь по умолчанию 0.0 (ответы максимально предсказуемые).
     b.add_argument("--temperature", type=float, default=0.0)
     # Сколько раз спрашивать модель по одной паре.

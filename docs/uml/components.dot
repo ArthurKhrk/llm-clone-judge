@@ -10,7 +10,7 @@ digraph G {
     J [label="LLMJudge\n(judge.py)"];
     S [label="Similarity\n(similarity.py)"];
     N [label="Normalizer\n(normalize.py)"];
-    P [label="Prompts P0–P3\n(prompts.py)"];
+    P [label="Prompts P0–P5\n(prompts.py)"];
     D [label="Discriminator\n(discriminator.py)"];
     IC [label="«interface»\nLLMClient", shape=box, style="rounded,filled", fillcolor="#FFFFFF"];
     OC [label="OllamaClient"]; OAI [label="OpenAIClient"]; MC [label="MockClient"];

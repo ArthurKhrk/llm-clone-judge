@@ -1,7 +1,7 @@
 """Часть экспериментов, не требующая LLM: лексическая схожесть, базовая линия
 «только детектор» и доля пар, которую двухэтапная схема передаёт LLM.
 
-python experiments/lexical_baseline.py data/cn_random.jsonl --out results/lexical_cn
+python experiments/lexical_baseline.py data/conplag_raw.jsonl --out results/lexical_conplag_raw
 """
 # ^ Строка документации: что считает скрипт и пример запуска. На работу не влияет.
 # Скрипт работает БЕЗ языковой модели: только лексическая схожесть и пороги.

@@ -2,19 +2,19 @@
 
 Примеры:
   # дымовой прогон всего конвейера на демо-наборе с заглушкой вместо LLM
-  python experiments/run_experiments.py rq1 --models mock --data data/cn_random.jsonl --per-cell 2 --out results/smoke
+  python experiments/run_experiments.py rq1 --models mock --data data/conplag_raw.jsonl --per-cell 2 --out results/smoke
 
-  # RQ1 в сокращённом объёме: 20 пар на ячейку «диапазон × метка»
+  # RQ1 на выборке из ConPlag: все пары файлов (--per-cell 0), шесть шаблонов
   python experiments/run_experiments.py rq1 --models ollama:llama3.1:8b ollama:mistral:7b \
-      --data data/cn_random.jsonl data/bcb_random.jsonl --per-cell 20 --prompts P0 P1 P2 P3 --out results/rq1
+      --data data/conplag_raw.jsonl data/conplag_clean.jsonl --per-cell 0 --prompts P0 P1 P2 P3 P4 P5 --out results/rq1
 
-  # RQ2: 5 повторов, температуры 0, 0.3 и максимальная
-  python experiments/run_experiments.py rq2 --models ollama:mistral:7b --data data/cn_random.jsonl \
-      --per-cell 10 --repeats 5 --temperatures 0 0.3 max --out results/rq2
+  # RQ2: 32 пары, 5 повторов, температуры 0 и 0.3
+  python experiments/run_experiments.py rq2 --models ollama:mistral:7b --data data/conplag_rq2.jsonl \
+      --per-cell 0 --prompts P0 P1 P2 P3 --repeats 5 --temperatures 0 0.3 --out results/rq2
 
   # двухэтапная схема по журналу ответов RQ1 (без новых вызовов LLM)
   python experiments/run_experiments.py two-stage --responses results/rq1/responses.jsonl \
-      --model ollama:mistral:7b --prompt P2 --dataset cn_random --out results/two_stage
+      --model ollama:mistral:7b --prompt P0 --dataset conplag_raw --out results/two_stage
 """
 # ^ Строка документации с примерами запуска. На работу не влияет.
 # Скрипт — общий «пульт» экспериментов. У него три команды (подкоманды):

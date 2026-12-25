@@ -1,4 +1,4 @@
-"""Шаблоны промптов P0–P3 (Zhu et al., 2025, табл. 2) в точности как у авторов.
+"""Шаблоны промптов: P0–P3 (Zhu et al., 2025, табл. 2) в точности как у авторов и собственные P4–P5.
 
 Соответствие номерам из архива авторов (Zenodo 15019503, LLM4CCD/prompt.json и batchFiles):
   P0 <- prompt0 (Khajezade et al., ICPC 2024);
@@ -7,6 +7,14 @@
 Соответствие P1/P2 подтверждено пересчётом F1 по сырым ответам авторов (совпадение с табл. 3 статьи).
   P3 <- prompt7 (Dou et al.: сначала наиболее похожие строки — «Similar Line»).
 Код вставляется так же, как у авторов: «code1:\\n{<код>}\\ncode2:\\n{<код>}».
+
+P4 и P5 — собственные шаблоны этой работы для поиска списывания (набор ConPlag).
+Шаблоны авторов спрашивают, являются ли фрагменты клонами, то есть делают ли они одно и то же.
+Два решения одной олимпиадной задачи по этому определению почти всегда клоны, даже написанные
+независимо. P4 и P5 спрашивают другое: списано ли одно решение с другого. Они прямо говорят модели,
+что общий алгоритм задачи и личный шаблонный код участника сами по себе списыванием не считаются.
+  P4 — короткий вопрос без объяснения (по образцу P0: код, затем вопрос);
+  P5 — то же с кратким рассуждением; ответ в последней строке вида «Answer: yes» / «Answer: no».
 
 Если существует data/prompts_authors.json (его создаёт experiments/convert_authors.py,
 извлекая шаблоны прямо из batch-файлов авторов), шаблоны берутся из него.
@@ -93,13 +101,30 @@ _DEFAULTS = {
            "codes are a clone pair. The response should be ‘yes’ or ‘no’. ONLY output 'yes' "  # продолжение P3: «…клоны ли это; ответ yes или no…»
            "or 'no' and do not output any other informations. \n" + _CODE + "\n",  # конец P3: затем код и перевод строки
            "Dou et al., 2023 (prompt7, Similar Line)"),  # источник для P3
+    # P4 — собственный шаблон: вступление о том, что не считается списыванием, затем код и короткий вопрос.
+    "P4": ("The following two programs are solutions to the same programming problem. Solutions to the same "
+           "problem are often similar simply because they implement the same standard algorithm, and programmers "  # продолжение: «…похожи, потому что реализуют один стандартный алгоритм,…»
+           "often reuse their own template code (input/output helpers, utility functions); neither of these "  # продолжение: «…и вставляют свой шаблонный код; ни то, ни другое…»
+           "alone means plagiarism.\n" + _CODE + "\nWas one program copied from the other, possibly with "  # продолжение: «…само по себе не плагиат»; код; вопрос «списана ли одна программа с другой…»
+           "renamed variables, reordered or reformatted code, or added unused code? "  # продолжение вопроса: «…с переименованием, перестановкой, форматированием, лишним кодом?»
+           "answer with yes or no and no explanation.",  # «ответь yes или no без объяснений» — как в P0
+           "собственный шаблон этой работы (списывание, короткий ответ)"),  # источник для P4
+    # P5 — собственный шаблон: то же вступление, код, затем краткое сравнение и ответ в последней строке.
+    "P5": ("The following two programs are solutions to the same programming problem. Solutions to the same "
+           "problem are often similar simply because they implement the same standard algorithm, and programmers "  # то же вступление, что в P4
+           "often reuse their own template code (input/output helpers, utility functions); neither of these "  # продолжение вступления
+           "alone means plagiarism.\n" + _CODE + "\nFirst, briefly compare the parts of the programs that "  # код; «сначала кратко сравни части программ, которые…»
+           "solve the problem, ignoring template code: are the specific implementation choices (structure, "  # «…решают задачу, без шаблонного кода: совпадают ли конкретные решения (структура,…»
+           "order of steps, unusual details) the same? Then decide whether one program was copied from the "  # «…порядок шагов, необычные детали)? Затем реши, списана ли одна программа…»
+           "other. End your response with a single line of the form 'Answer: yes' or 'Answer: no'.",  # «…закончи ответ строкой 'Answer: yes' или 'Answer: no'»
+           "собственный шаблон этой работы (списывание, рассуждение)"),  # источник для P5
 }  # конец словаря _DEFAULTS
 
 
 # Функция собирает итоговый набор промптов: встроенные + (если есть) точные тексты из файла авторов.
 def _load() -> Dict[str, PromptTemplate]:
     # Для каждой пары (текст, источник) из _DEFAULTS создаём объект PromptTemplate.
-    prompts = {k: PromptTemplate(k, t, s) for k, (t, s) in _DEFAULTS.items()}
+    prompts = {k: PromptTemplate(k, t, s, exact=k in AUTHOR_IDS) for k, (t, s) in _DEFAULTS.items()}
     # Путь к файлу с шаблонами авторов: берём из переменной окружения LLM_JUDGE_PROMPTS,
     # а если её нет — data/prompts_authors.json в корне проекта (parents[1] — папка
     # на уровень выше папки llm_clone_judge).

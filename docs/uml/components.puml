@@ -7,7 +7,7 @@ package "llm_clone_judge" {
   [TwoStageDetector] as TS
   [Normalizer] as N
   [Similarity (Левенштейн)] as S
-  [Prompts P0–P3] as P
+  [Prompts P0–P5] as P
   [Discriminator] as D
   interface LLMClient as IC
   [OllamaClient] as OC

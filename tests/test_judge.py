@@ -145,6 +145,34 @@ def test_prompt_p0_exact_and_contains_code():
     assert p.index("code1:") < p.index("code2:")
 
 
+# Проверяет собственные промпты P4 и P5 (поиск списывания): они не выдаются за шаблоны авторов
+# (exact = False), спрашивают именно о списывании, а код стоит между вступлением и вопросом.
+@pytest.mark.parametrize("pid", ["P4", "P5"])
+def test_own_plagiarism_prompts(pid):
+    # Тот же пример ex2, что и в тесте P0.
+    a, b = load("ex2_type2", "java")
+    # Собираем запрос.
+    p = build_prompt(pid, a, b)
+    # Шаблон собственный, а не дословно авторский.
+    assert not PROMPTS[pid].exact
+    # Вопрос — о списывании («copied from the other»), а не о клонах.
+    assert "copied from the other" in p and "clone" not in p
+    # Вступление говорит, что общий алгоритм и шаблонный код сами по себе не плагиат.
+    assert "neither of these alone means plagiarism" in p
+    # Код стоит после вступления и перед вопросом.
+    assert p.index("plagiarism") < p.index("code1:") < p.index("code2:") < p.index("copied from")
+    # Ответ P4 — без объяснений, как в P0; ответ P5 — в последней строке «Answer: yes/no».
+    assert p.endswith("no explanation.") if pid == "P4" else p.endswith("'Answer: no'.")
+
+
+# Проверяет, что дискриминатор понимает форму ответа, которую просит P5.
+def test_p5_answer_line_is_parsed():
+    # Рассуждение, затем строка с ответом — ответ «да».
+    assert parse_verdict("The loops differ only in names.\nAnswer: yes") is True
+    # То же с ответом «нет».
+    assert parse_verdict("Different algorithms are used.\nAnswer: no") is False
+
+
 # Проверяет промпты с рассуждением P1, P2, P3: у них наоборот — сначала инструкция
 # («only output yes or no»), а код в конце. Тест запускается 3 раза — для каждого промпта.
 @pytest.mark.parametrize("pid", ["P1", "P2", "P3"])
@@ -491,7 +519,7 @@ def test_pareto_and_choice_on_small_model():
 
 
 # Проверяет реальную модель выбора конфигурации судьи из data/decision: XML и JSON-версии
-# одинаковы, множество Парето (6 конфигураций) и итоговый выбор совпадают с эталоном.
+# одинаковы, множество Парето (9 из 252 конфигураций) и итоговый выбор совпадают с эталоном.
 def test_reference_decision_model_xml_equals_json_and_expected():
     # Модуль json для чтения эталона.
     import json
@@ -507,8 +535,10 @@ def test_reference_decision_model_xml_equals_json_and_expected():
     ref = json.loads((base / "expected_pareto.json").read_text(encoding="utf-8"))
     # Имена недоминируемых конфигураций.
     front = [v["name"] for v in pareto(cx, ax) if v["nodominated"]]
-    # Совпадает с эталоном; их ровно 6.
-    assert front == ref["pareto"] and len(front) == 6
-    # Ограничение cons5 >= 0,9, затем порядок: меньше доля вызовов LLM, выше F1 на CN, выше F1 на BCB.
-    # Итог совпадает с эталоном — Mistral с промптом P2 в двухэтапной схеме.
-    assert choose(cx, ax, {"cons5": 0.9}, ["llm_share", "f1_cn", "f1_bcb"]) == ref["choice"] == "Mistral_P2_2st"
+    # Совпадает с эталоном; их ровно 9 из 252.
+    assert front == ref["pareto"] and len(front) == 9 and len(ax) == 252
+    # Ограничения: F1 не ниже, чем у Mistral с P0 без двухэтапной схемы (0,765 и 0,798); затем порядок:
+    # меньше доля вызовов модели, выше F1 на сырой версии, выше F1 без шаблонов.
+    # Итог совпадает с эталоном — Mistral с шаблоном P0 в двухэтапной схеме с порогами 0,3 и 0,7.
+    assert choose(cx, ax, {"f1_raw": 0.765, "f1_clean": 0.798}, ["llm_share", "f1_raw", "f1_clean"]) \
+        == ref["choice"] == "Mistral_P0_2st_0.3_0.7"
